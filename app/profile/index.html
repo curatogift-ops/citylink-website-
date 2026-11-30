@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>City Link Profile</title>
+  <meta name="description" content="Open this City Link profile in the app, or download City Link if you do not have it yet.">
+  <link rel="icon" href="../../assets/logo.jpeg" type="image/jpeg">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <style>
+    .deep-wrap { max-width: 520px; margin: 0 auto; padding: 48px 20px; text-align: center; }
+    .deep-wrap img { width: 88px; height: 88px; object-fit: contain; margin-bottom: 20px; }
+    .deep-wrap h1 { font-size: 1.6rem; margin-bottom: 10px; }
+    .deep-wrap p { color: #5a6575; line-height: 1.5; margin-bottom: 24px; }
+    .deep-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  </style>
+</head>
+<body data-root="../../" data-page="app-profile">
+  <main class="deep-wrap">
+    <img src="../../assets/logo.jpeg" alt="City Link">
+    <h1>Open profile in City Link</h1>
+    <p id="msg">This profile link opens in the City Link app. If the app is not installed, download it below.</p>
+    <div class="deep-actions">
+      <a class="btn btn-primary" id="open-app" href="citylink://profile">Open App</a>
+      <a class="btn btn-ghost" href="../../download/">Get the App</a>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var parts = location.pathname.replace(/^\/+/, '').split('/').filter(Boolean);
+      // /app/profile/:handle
+      var handle = parts[2] || '';
+      var scheme = handle
+        ? 'citylink://profile/' + encodeURIComponent(handle)
+        : 'citylink://profile';
+      if (handle) {
+        document.getElementById('msg').textContent =
+          'Continue to @' + decodeURIComponent(handle) + ' on City Link, or download the app if you do not have it yet.';
+      }
+      document.getElementById('open-app').href = scheme;
+      setTimeout(function () { window.location.href = scheme; }, 400);
+    })();
+  </script>
+</body>
+</html>
